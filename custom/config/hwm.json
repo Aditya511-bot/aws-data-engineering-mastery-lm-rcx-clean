@@ -1,0 +1,14 @@
+{
+  "HWM_ID": "mobconv#lm-rcx-clean",
+  "HWM_TYPE": "custom",
+  "pipeline_name": "lm-rcx-clean",
+  "environment": "dev",
+  "enabled": true,
+  "max_concurrency": 10,
+  "datasets": [
+    {
+      "dataset_name": "members",
+      "enabled": true
+    }
+  ]
+}

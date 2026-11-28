@@ -1,0 +1,41 @@
+{
+  "HWM_ID": "mobconv#lm-rcx-clean#dataset#members",
+  "HWM_TYPE": "custom",
+  "pipeline_name": "lm-rcx-clean",
+  "dataset_name": "members",
+  "enabled": true,
+  "source": {
+    "bucket": "de-mastery-dev-raw-7089",
+    "prefix": "lmrcx/members/",
+    "file_format": "parquet",
+    "file_pattern": "^members_[0-9]{8}_[0-9]{6}_[0-9]{3}\\.parquet$"
+  },
+  "target": {
+    "bucket": "de-mastery-dev-transform-7089",
+    "prefix": "lmrcx/members/",
+    "database": "transform_main_mobconv_lmrcx",
+    "table": "members",
+    "file_format": "parquet",
+    "country_code": "US",
+    "version": "1_0_0",
+    "partition_columns": [
+      "country_code",
+      "version",
+      "src_update_date"
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "write_mode": "upsert"
+  },
+  "checkpoint": {
+    "datahub_ds": "20240303",
+    "datahub_ts": "000000",
+    "last_processed_key": ""
+  },
+  "processing": {
+    "max_days": 7,
+    "max_objects": 100,
+    "skip_empty_files": true
+  }
+}
