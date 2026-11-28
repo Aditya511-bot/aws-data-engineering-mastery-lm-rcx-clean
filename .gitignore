@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+
+# Local data
+data/
+*.parquet
+*.csv
+
+# AWS credentials and secrets
+.aws/
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Deployment artifacts
+build/
+dist/
+.aws-sam/
+*.zip
+
+# VS Code settings
+.vscode/
