@@ -1,14 +1,69 @@
 {
-  "HWM_ID": "mobconv#lm-rcx-clean",
-  "HWM_TYPE": "custom",
-  "pipeline_name": "lm-rcx-clean",
-  "environment": "dev",
-  "enabled": true,
-  "max_concurrency": 10,
-  "datasets": [
-    {
-      "dataset_name": "members",
-      "enabled": true
-    }
-  ]
+    "common": {
+        "debug": true,
+        "test": false
+    },
+    "schema_versions": {
+        "1.0.0": "2023-02-21"
+    },
+    "check_for_new_schema_versions": true,
+    "source": {
+        "source_system": "LM-RCX",
+        "country_code": "US",
+        "max_days": "7",
+        "max_objects": "30",
+        "datahub_ds": "20240303",
+        "datahub_ts": "000000",
+        "database": "lmrcx"
+    },
+    "partitions": [
+        "country_code",
+        "version",
+        "src_update_date"
+    ],
+    "default_pattern": "(.*)(<dataset_name>)(.*)(\\.parquet)",
+    "ignore_zero_byte": true,
+    "datasets": [
+        {
+            "dataset": "members",
+            "is_active": true,
+            "metrics": {
+                "dist_cnts": [
+                    "enrollment_channel"
+                ],
+                "dist_lsts": [
+                    "enrollment_channel",
+                    "is_active"
+                ],
+                "null_cnts": [
+                    "enrollment_source"
+                ],
+                "uniq_cnt": [
+                    "id"
+                ]
+            },
+            "read_in_chunks": true,
+            "upsert_partition_cols": [
+                "id"
+            ],
+            "upsert_sort_cols": [
+                [
+                    "src_update_ts",
+                    "desc"
+                ],
+                [
+                    "datahub_ds",
+                    "desc"
+                ],
+                [
+                    "datahub_ts",
+                    "desc"
+                ],
+                [
+                    "dh_create_ts",
+                    "desc"
+                ]
+            ]
+        }
+    ]
 }

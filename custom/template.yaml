@@ -30,12 +30,18 @@ Resources:
       BillingMode: PAY_PER_REQUEST
 
       AttributeDefinitions:
-        - AttributeName: HWM_ID
+        - AttributeName: hwm_id
+          AttributeType: S
+
+        - AttributeName: hwm_type
           AttributeType: S
 
       KeySchema:
-        - AttributeName: HWM_ID
+        - AttributeName: hwm_id
           KeyType: HASH
+
+        - AttributeName: hwm_type
+          KeyType: RANGE
 
       Tags:
         - Key: Project
